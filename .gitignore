@@ -1,0 +1,17 @@
+# editors
+.idea/
+.vscode/
+.DS_Store
+
+# dependencies and build output
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+
+# secrets
+.env
+.env.*
+!.env.example

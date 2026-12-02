@@ -1,0 +1,320 @@
+{
+  "_comment": [
+    "Plugin and preset registry. It does two jobs.",
+    "",
+    "formats maps a file extension to what the format is called and which plugin",
+    "opens it. A format is switched off by renaming its ext key to _ext.",
+    "",
+    "searchPaths lists the macOS folders vendors keep presets in, beyond the",
+    "obvious ones. There is no convention for this. FabFilter writes to Documents,",
+    "Soundtoys writes to /Users/Shared, Valhalla spreads across three folders, and",
+    "iZotope changed location between versions. So this table is curated by hand",
+    "and it will always be incomplete. Adding support for a plugin means adding a",
+    "line here rather than changing code.",
+    "",
+    "confidence records how the entry was established. high means it was verified",
+    "on disk or in vendor documentation. low means it was reported but not",
+    "confirmed, which is harmless if wrong because the extension simply never",
+    "matches anything."
+  ],
+  "formats": [
+    {
+      "ext": ".nki",
+      "format": "Kontakt instrument",
+      "host": "Kontakt",
+      "vendor": "Native Instruments",
+      "confidence": "high"
+    },
+    {
+      "ext": ".nkm",
+      "format": "Kontakt multi",
+      "host": "Kontakt",
+      "vendor": "Native Instruments",
+      "confidence": "high"
+    },
+    {
+      "ext": ".nksn",
+      "format": "Kontakt snapshot",
+      "host": "Kontakt",
+      "vendor": "Native Instruments",
+      "confidence": "high"
+    },
+    {
+      "ext": ".nksf",
+      "format": "NKS preset",
+      "host": "Komplete Kontrol",
+      "vendor": "Native Instruments",
+      "confidence": "high"
+    },
+    {
+      "ext": ".nbkt",
+      "format": "Battery kit",
+      "host": "Battery",
+      "vendor": "Native Instruments",
+      "confidence": "high"
+    },
+    {
+      "ext": ".nmsv",
+      "format": "Massive patch",
+      "host": "Massive",
+      "vendor": "Native Instruments",
+      "confidence": "high"
+    },
+    {
+      "ext": ".nfm8",
+      "format": "FM8 preset",
+      "host": "FM8",
+      "vendor": "Native Instruments",
+      "confidence": "low"
+    },
+    {
+      "ext": ".ncsn",
+      "format": "Absynth preset",
+      "host": "Absynth",
+      "vendor": "Native Instruments",
+      "confidence": "low"
+    },
+    {
+      "ext": ".ens",
+      "format": "Reaktor ensemble",
+      "host": "Reaktor",
+      "vendor": "Native Instruments",
+      "confidence": "low"
+    },
+    {
+      "ext": ".ngrr",
+      "format": "Guitar Rig preset",
+      "host": "Guitar Rig",
+      "vendor": "Native Instruments",
+      "confidence": "low"
+    },
+    {
+      "ext": ".serumpreset",
+      "format": "Serum preset",
+      "host": "Serum",
+      "vendor": "Xfer Records",
+      "confidence": "high"
+    },
+    {
+      "ext": ".serumfx",
+      "format": "Serum FX preset",
+      "host": "Serum FX",
+      "vendor": "Xfer Records",
+      "confidence": "high"
+    },
+    {
+      "ext": ".vpreset",
+      "format": "Valhalla preset",
+      "host": "Valhalla plugin",
+      "vendor": "Valhalla DSP",
+      "confidence": "high"
+    },
+    {
+      "ext": ".codefn42p",
+      "format": "CodeFN42 preset",
+      "host": "CodeFN42 plugin",
+      "vendor": "CodeFN42",
+      "confidence": "high"
+    },
+    {
+      "ext": ".vital",
+      "format": "Vital preset",
+      "host": "Vital",
+      "vendor": "Vital Audio",
+      "confidence": "high"
+    },
+    {
+      "ext": ".h2p",
+      "format": "u-he preset",
+      "host": "u-he synth",
+      "vendor": "u-he",
+      "confidence": "high"
+    },
+    {
+      "ext": ".phaseplant",
+      "format": "Phase Plant preset",
+      "host": "Phase Plant",
+      "vendor": "Kilohearts",
+      "confidence": "high"
+    },
+    {
+      "ext": ".ffp",
+      "format": "FabFilter preset",
+      "host": "FabFilter",
+      "vendor": "FabFilter",
+      "confidence": "high"
+    },
+    {
+      "ext": ".xps",
+      "format": "Waves preset",
+      "host": "Waves plugin",
+      "vendor": "Waves",
+      "confidence": "high"
+    },
+    {
+      "format": "Plugin settings",
+      "host": "Pro Tools plugin",
+      "vendor": "Avid / Plugin Alliance",
+      "confidence": "high",
+      "_ext": ".tfx",
+      "_disabled": "Per-session Pro Tools plugin settings. Thousands pile up in old session folders and drown everything else out. Rename _ext back to ext to index them."
+    },
+    {
+      "ext": ".labx",
+      "format": "Analog Lab bank",
+      "host": "Analog Lab",
+      "vendor": "Arturia",
+      "confidence": "high"
+    },
+    {
+      "ext": ".dspreset",
+      "format": "Decent Sampler patch",
+      "host": "Decent Sampler",
+      "vendor": "Decent Samples",
+      "confidence": "high"
+    },
+    {
+      "ext": ".sfz",
+      "format": "SFZ instrument",
+      "host": "SFZ player",
+      "vendor": "open format",
+      "confidence": "high"
+    },
+    {
+      "ext": ".exs",
+      "format": "EXS24 instrument",
+      "host": "Sampler (Logic)",
+      "vendor": "Apple",
+      "confidence": "high"
+    },
+    {
+      "ext": ".prt_omn",
+      "format": "Omnisphere patch",
+      "host": "Omnisphere",
+      "vendor": "Spectrasonics",
+      "confidence": "low"
+    },
+    {
+      "ext": ".mlt_omn",
+      "format": "Omnisphere multi",
+      "host": "Omnisphere",
+      "vendor": "Spectrasonics",
+      "confidence": "low"
+    },
+    {
+      "ext": ".fxp",
+      "format": "VST2 preset",
+      "host": "VST2 plugin",
+      "vendor": "generic",
+      "confidence": "high"
+    },
+    {
+      "ext": ".fxb",
+      "format": "VST2 bank",
+      "host": "VST2 plugin",
+      "vendor": "generic",
+      "confidence": "high"
+    },
+    {
+      "ext": ".vstpreset",
+      "format": "VST3 preset",
+      "host": "VST3 plugin",
+      "vendor": "generic",
+      "confidence": "high"
+    },
+    {
+      "ext": ".aupreset",
+      "format": "AU preset",
+      "host": "Audio Unit",
+      "vendor": "generic",
+      "confidence": "high"
+    },
+    {
+      "ext": ".adv",
+      "format": "Live device preset",
+      "host": "Ableton Live",
+      "vendor": "Ableton",
+      "confidence": "high"
+    },
+    {
+      "ext": ".adg",
+      "format": "Live rack",
+      "host": "Ableton Live",
+      "vendor": "Ableton",
+      "confidence": "high"
+    }
+  ],
+  "searchPaths": [
+    {
+      "path": "/Library/Audio/Presets",
+      "vendor": "system-wide",
+      "note": "many vendors install here rather than the user folder"
+    },
+    {
+      "path": "/Library/Application Support/Spectrasonics/STEAM",
+      "vendor": "Spectrasonics",
+      "note": "Omnisphere, Keyscape, Trilian patch library"
+    },
+    {
+      "path": "/Library/Application Support/Valhalla DSP, LLC",
+      "vendor": "Valhalla DSP"
+    },
+    {
+      "path": "/Users/Shared/Soundtoys",
+      "vendor": "Soundtoys"
+    },
+    {
+      "path": "/Users/Shared/Waves/Plug-In Settings",
+      "vendor": "Waves"
+    },
+    {
+      "path": "~/Library/Application Support/LennarDigital",
+      "vendor": "LennarDigital",
+      "note": "Sylenth1 banks"
+    },
+    {
+      "path": "~/Library/Application Support/Arturia",
+      "vendor": "Arturia"
+    },
+    {
+      "path": "~/Library/Application Support/Kilohearts",
+      "vendor": "Kilohearts"
+    },
+    {
+      "path": "~/Library/Audio/Presets",
+      "vendor": "system-wide",
+      "note": "the VST3 standard location Live 12 can browse"
+    },
+    {
+      "path": "~/Documents/FabFilter/Presets",
+      "vendor": "FabFilter"
+    },
+    {
+      "path": "~/Documents/iZotope",
+      "vendor": "iZotope"
+    },
+    {
+      "path": "~/Documents/Native Instruments/User Content",
+      "vendor": "Native Instruments",
+      "note": "user Kontakt snapshots"
+    },
+    {
+      "path": "~/Documents/Xfer/Serum Presets",
+      "vendor": "Xfer Records"
+    },
+    {
+      "path": "~/Documents/Splice",
+      "vendor": "Splice",
+      "note": "downloaded preset packs, sorted by plugin"
+    },
+    {
+      "path": "~/Music/Audio Music Apps/Sampler Instruments",
+      "vendor": "Apple",
+      "note": "EXS24 instruments"
+    }
+  ],
+  "lockedLibraryMarker": {
+    "file": ".nicnt",
+    "note": "Marks a Native Instruments library built for Kontakt Player. Instruments under it are copy protected. The .nki is on disk and can be found, but Kontakt only opens it from its own Libraries tab, so dragging one does nothing. Flag these rather than hiding them, because knowing which library holds a sound is still useful."
+  }
+}
