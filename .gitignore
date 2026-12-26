@@ -1,17 +1,21 @@
-# editors
-.idea/
-.vscode/
 .DS_Store
+Thumbs.db
 
-# dependencies and build output
-node_modules/
-dist/
-build/
-.venv/
-__pycache__/
-*.pyc
-
-# secrets
 .env
 .env.*
 !.env.example
+*.local.pem
+*.local.key
+
+*.log
+
+node_modules/
+.npm-cache/
+coverage/
+
+dist/
+build/
+
+.venv/
+__pycache__/
+*.pyc

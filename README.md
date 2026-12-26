@@ -69,3 +69,13 @@ libraries put the product directly above `Instruments` or `Presets`. Anything fo
 shape falls back to the folder nearest the file, and that guess is sometimes wrong.
 
 UAD stores settings inside its own system rather than on disk, so those cannot be indexed at all.
+
+## Contributing
+
+Check the scanner and worker before starting Electron. Use a small disposable preset folder with two files of the same name in separate subfolders. Report which rows appear and whether each opens the correct location. These syntax checks do not launch the app.
+
+From the repository root, run the following check in a POSIX shell.
+
+```sh
+node --check src/scanner.js && node --check src/scan-worker.js && node --check src/main.js
+```
