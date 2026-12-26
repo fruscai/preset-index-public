@@ -1,5 +1,7 @@
 # Preset Index
 
+[Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Source history](https://github.com/fruscai/preset-index-public/commits/main/)
+
 Search every preset on your drives from one window. Kontakt, Ableton, Serum, FabFilter, Valhalla,
 any VST or AU that writes presets as files.
 
@@ -70,12 +72,23 @@ shape falls back to the folder nearest the file, and that guess is sometimes wro
 
 UAD stores settings inside its own system rather than on disk, so those cannot be indexed at all.
 
-## Contributing
+## Testing duplicate detection without Electron
 
-Check the scanner and worker before starting Electron. Use a small disposable preset folder with two files of the same name in separate subfolders. Report which rows appear and whether each opens the correct location. These syntax checks do not launch the app.
+[The scanner](src/scanner.js) reads the [format registry](src/registry.json). [The worker](src/scan-worker.js) runs indexing separately from [the renderer](src/renderer.js). The scanner can also run directly in Node.js.
 
-From the repository root, run the following check in a POSIX shell.
+The following example creates two identical six-byte files in a new temporary folder. It passes only that folder to the scanner. Expect two items, one duplicate group, one extra copy and six reclaimable bytes. These are synthetic inputs for the index, not playable presets.
 
 ```sh
-node --check src/scanner.js && node --check src/scan-worker.js && node --check src/main.js
+d=$(mktemp -d)
+printf sample > "$d/one.fxp"
+cp "$d/one.fxp" "$d/two.fxp"
+node -e 'const s = require("./src/scanner.js"); const {items} = s.scan([process.argv[1]]); console.log(items.length, s.findDuplicates(items))' "$d"
 ```
+
+**Troubleshooting.** If the scanner returns no items, check the extension against the registry. Equal file sizes only select candidates. Change one byte of the second file without changing its length and compare the duplicate result again.
+
+## Source status
+
+**December 26, 2026.** The six-byte example found two items and one duplicate group. This checks the scanner without launching or packaging Electron.
+
+No GitHub release was published as of this check. Use the source history above to identify the revision you tested.
