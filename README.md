@@ -3,7 +3,7 @@
 Search every preset on your drives from one window. Kontakt, Ableton, Serum, FabFilter, Valhalla,
 any VST or AU that writes presets as files.
 
-Local only. The scanner reads, never writes.
+Local only. The scanner reads preset files without modifying them. The app saves selected folders and index metadata to its local application data directory.
 
 ## Why
 
@@ -14,11 +14,18 @@ presets live. FabFilter uses Documents. Soundtoys uses `/Users/Shared`. Valhalla
 
 So the formats and the places to look are data in `src/registry.json`. Adding a plugin is one line.
 
-## Run
+## Run from source
 
-```
+This is a macOS-oriented Electron project. Install Node.js and npm (a supported LTS version is recommended), then run:
+
+```sh
+git clone https://github.com/fruscai/preset-index-public.git
+cd preset-index-public
+npm ci
 npm start
 ```
+
+The lockfile provides dependencies for the source checkout. These setup commands have not been executed in this documentation review. There is no automated test script or downloadable release in the repository.
 
 On first launch, choose the folders to scan. The index saves to `~/Library/Application Support/preset-index/`,
 so later launches open straight into the list. The Defaults button adds the predefined locations when selected.
@@ -44,8 +51,7 @@ it from its own Libraries tab, so dragging one does nothing.
 ## Duplicates
 
 Compared by content, so a renamed copy is still caught. Unique sizes are skipped, a hash of the
-first 128 KB settles most of the rest, and only survivors are read in full. Here: 549 groups, 623
-extra copies, 109 MB. Nothing is deleted.
+first 128 KB settles most of the rest, and only survivors are read in full. The counts depend on the folders you select. Nothing is deleted.
 
 ## Files
 
